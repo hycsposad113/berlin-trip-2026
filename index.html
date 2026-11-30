@@ -196,6 +196,8 @@ a {
   text-underline-offset: 3px;
 }
 button, input { font: inherit; color: inherit; }
+body, button, a { word-break: keep-all; overflow-wrap: anywhere; }
+.stop-time, .day-meta-chip, .chip { white-space: nowrap; }
 :focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
@@ -264,7 +266,8 @@ button, input { font: inherit; color: inherit; }
   border: 1px solid var(--border-primary);
 }
 .mode-btn {
-  min-height: 36px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 6px;
@@ -495,8 +498,8 @@ button, input { font: inherit; color: inherit; }
   z-index: 2;
 }
 .map-ctrl-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
   border-radius: var(--radius-sm);
@@ -513,7 +516,7 @@ button, input { font: inherit; color: inherit; }
   bottom: 0;
   padding: 2px 6px;
   font-size: 10px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   background: color-mix(in srgb, var(--bg-card) 80%, transparent);
   border-top-right-radius: 6px;
   pointer-events: none;
@@ -666,7 +669,7 @@ button, input { font: inherit; color: inherit; }
 .stop-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .stop-photo figcaption { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 6px 10px; font-size: 11.5px; line-height: 1.4; color: var(--text-muted); }
 .stop-photo figcaption span { color: var(--text-secondary); }
-.stop-photo figcaption a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 2px; }
+.stop-photo figcaption a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 2px; }
 .stop-card {
   background: transparent;
   border: 1px solid transparent;
@@ -871,19 +874,23 @@ button, input { font: inherit; color: inherit; }
   background: #6b7280;
   letter-spacing: 0.01em;
 }
-.ln-s { border-radius: 999px; background: #008d4f; }
-.ln-s3 { background: #0066ad; } .ln-s5 { background: #eb7405; } .ln-s7 { background: #816da6; } .ln-s9 { background: #992746; }
+.ln-s { border-radius: 999px; background: #008348; }
+.ln-s3 { background: #0066ad; } .ln-s5 { background: #eb7405; color: #1a1a1a; } .ln-s7 { background: #806ca5; } .ln-s9 { background: #992746; }
 .ln-u { background: #115d91; }
-.ln-u1 { background: #7dad4c; } .ln-u2 { background: #da421e; } .ln-u5 { background: #7e5330; }
-.ln-u6 { background: #8c6dab; } .ln-u7 { background: #528dba; } .ln-u8 { background: #224f86; }
+.ln-u1 { background: #7dad4c; color: #1a1a1a; } .ln-u2 { background: #d33e1b; } .ln-u5 { background: #7e5330; }
+.ln-u6 { background: #8566a4; } .ln-u7 { background: #528dba; color: #1a1a1a; } .ln-u8 { background: #224f86; }
 .ln-rail { background: #e30613; }
 .ln-tram { background: #cc0a22; }
 .ln-bus { background: #a5027d; }
-.line-chip.ln-s3 rect { fill: #0066ad; } .line-chip.ln-s5 rect { fill: #eb7405; } .line-chip.ln-s7 rect { fill: #816da6; } .line-chip.ln-s9 rect { fill: #992746; }
-.line-chip.ln-u1 rect { fill: #7dad4c; } .line-chip.ln-u2 rect { fill: #da421e; } .line-chip.ln-u5 rect { fill: #7e5330; }
-.line-chip.ln-u6 rect { fill: #8c6dab; } .line-chip.ln-u8 rect { fill: #224f86; }
+.line-chip.ln-s rect { fill: #008348; }
+.line-chip.ln-u rect { fill: #115d91; }
+.line-chip.ln-s3 rect { fill: #0066ad; } .line-chip.ln-s5 rect { fill: #eb7405; } .line-chip.ln-s7 rect { fill: #806ca5; } .line-chip.ln-s9 rect { fill: #992746; }
+.line-chip.ln-u1 rect { fill: #7dad4c; } .line-chip.ln-u2 rect { fill: #d33e1b; } .line-chip.ln-u5 rect { fill: #7e5330; }
+.line-chip.ln-u6 rect { fill: #8566a4; } .line-chip.ln-u8 rect { fill: #224f86; }
 .line-chip.ln-rail rect { fill: #e30613; } .line-chip.ln-tram rect { fill: #cc0a22; } .line-chip.ln-bus rect { fill: #a5027d; }
+.line-chip.ln-u7 rect { fill: #528dba; }
 .line-chip.ln text { fill: #ffffff; }
+.line-chip.ln-s5 text, .line-chip.ln-u1 text, .line-chip.ln-u7 text { fill: #1a1a1a; }
 /* end transit line colors */
 .stop-chev {
   color: var(--text-muted);
@@ -923,6 +930,7 @@ button, input { font: inherit; color: inherit; }
   gap: 8px;
 }
 .ext-link {
+  min-width: 44px;
   min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--border-primary);
@@ -935,7 +943,6 @@ button, input { font: inherit; color: inherit; }
   gap: 8px;
   font-size: 14px;
   color: var(--text-secondary);
-  min-width: 0;
 }
 .ext-link > span { min-width: 0; overflow-wrap: anywhere; }
 .ext-site { color: var(--link); font-weight: 500; }
@@ -1076,9 +1083,11 @@ button, input { font: inherit; color: inherit; }
 }
 .progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
   background: var(--accent);
-  transition: width 250ms var(--ease-out-quint);
+  transition: transform 250ms var(--ease-out-quint);
 }
 .check-list {
   display: grid;
@@ -1171,6 +1180,9 @@ button, input { font: inherit; color: inherit; }
   .map-box { height: 320px; }
   .map-box.map-tall { height: 400px; }
   .schematic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .map-box:not(.map-tall) { height: 440px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1528,7 +1540,7 @@ button, input { font: inherit; color: inherit; }
           <span class="chip chip-ok"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>11:00–22:00</span></span>
           <span class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg><span>免費</span></span>
         </div>
-        <p class="stop-note">免費；週日 11:00–22:00</p>
+        
       </div>
       <span class="stop-chev"><svg class="ico ico-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
@@ -3052,7 +3064,7 @@ button, input { font: inherit; color: inherit; }
     <div class="day-banner card">
       <div class="day-banner-top">
         <h2>Day 1｜抵達＋Mitte 東側夜景</h2>
-        <span class="day-meta-chip">2026-12-13 · 11 站</span>
+        <span class="day-meta-chip">12/13（日）</span>
       </div>
       <div class="day-stats">
         <span class="stat"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><strong>11</strong><small>站</small></span>
@@ -3323,7 +3335,7 @@ button, input { font: inherit; color: inherit; }
           <span class="chip chip-ok"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>11:00–22:00</span></span>
           <span class="chip"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12"/><path d="M4 14h9"/><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg><span>免費</span></span>
         </div>
-        <p class="stop-note">免費；週日 11:00–22:00</p>
+        
       </div>
       <span class="stop-chev"><svg class="ico ico-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
@@ -3508,7 +3520,7 @@ button, input { font: inherit; color: inherit; }
     <div class="day-banner card">
       <div class="day-banner-top">
         <h2>Day 2｜東＋北：圍牆的兩種下場（博物館休館日）</h2>
-        <span class="day-meta-chip">2026-12-14 · 15 站</span>
+        <span class="day-meta-chip">12/14（一）</span>
       </div>
       <div class="day-stats">
         <span class="stat"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><strong>15</strong><small>站</small></span>
@@ -4131,7 +4143,7 @@ button, input { font: inherit; color: inherit; }
     <div class="day-banner card">
       <div class="day-banner-top">
         <h2>Day 3｜南 Mitte／Kreuzberg：記憶、中心軸、文化廣場</h2>
-        <span class="day-meta-chip">2026-12-15 · 11 站</span>
+        <span class="day-meta-chip">12/15（二）</span>
       </div>
       <div class="day-stats">
         <span class="stat"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><strong>11</strong><small>站</small></span>
@@ -4595,7 +4607,7 @@ button, input { font: inherit; color: inherit; }
     <div class="day-banner card">
       <div class="day-banner-top">
         <h2>Day 4｜博物館島＋沿 S-Bahn 往西到 Spandau</h2>
-        <span class="day-meta-chip">2026-12-16 · 6 站</span>
+        <span class="day-meta-chip">12/16（三）</span>
       </div>
       <div class="day-stats">
         <span class="stat"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><strong>6</strong><small>站</small></span>
@@ -5485,17 +5497,43 @@ button, input { font: inherit; color: inherit; }
     }
     function declutter() {
       const placed = [];
-      svg.querySelectorAll('.pin').forEach((g) => {
-        const c = g.querySelector('circle');
-        if (c) placed.push(c.getBoundingClientRect());
-      });
+      const pins = [...svg.querySelectorAll('.pin')];
       const overlaps = (b) => placed.some((p) => b.left < p.right && b.right > p.left && b.top < p.bottom && b.bottom > p.top);
-      svg.querySelectorAll('.pin-label, .bm-lab text').forEach((t) => {
+      // 只調整畫面上的圖釘位置，不改變路線座標。
+      pins.forEach((g) => {
+        const x = Number(g.dataset.x), y = Number(g.dataset.y);
+        const scale = 1 / pxPerUnit();
+        const circle = g.querySelector('circle');
+        const offsets = [[0, 0], [24, 0], [-24, 0], [0, 24], [0, -24], [24, 24], [-24, -24], [24, -24], [-24, 24]];
+        for (const [dx, dy] of offsets) {
+          g.setAttribute('transform', 'translate(' + (x + dx * scale) + ' ' + (y + dy * scale) + ') scale(' + scale + ')');
+          if (!overlaps(circle.getBoundingClientRect())) break;
+        }
+        placed.push(circle.getBoundingClientRect());
+      });
+      const bounds = svg.getBoundingClientRect();
+      // 右上角的縮放按鈕也算障礙物：站名碰到按鈕就改放圖釘左側
+      const ctrl = svg.closest('.map-box')?.querySelector('.map-ctrl')?.getBoundingClientRect();
+      const hitsCtrl = (b) => ctrl && b.left < ctrl.right && b.right > ctrl.left - 4 && b.top < ctrl.bottom && b.bottom > ctrl.top;
+      if (ctrl) placed.push(ctrl);
+      svg.querySelectorAll('.pin-label').forEach((t) => {
         t.style.visibility = 'visible';
+        t.setAttribute('x', '15');
+        t.setAttribute('text-anchor', 'start');
+        const first = t.getBoundingClientRect();
+        if (first.right > bounds.right || hitsCtrl(first)) {
+          t.setAttribute('x', '-15');
+          t.setAttribute('text-anchor', 'end');
+        }
         const b = t.getBoundingClientRect();
-        if (!b.width) return;
-        if (overlaps(b)) t.style.visibility = 'hidden';
-        else placed.push(b);
+        if (b.width && overlaps(b)) t.style.visibility = 'hidden';
+        else if (b.width) placed.push(b);
+      });
+      svg.querySelectorAll('.line-chip, .bm-lab text').forEach((el) => {
+        el.style.visibility = 'visible';
+        const b = el.getBoundingClientRect();
+        if (b.width && overlaps(b)) el.style.visibility = 'hidden';
+        else if (b.width) placed.push(b);
       });
     }
     function apply() {
@@ -5814,7 +5852,7 @@ button, input { font: inherit; color: inherit; }
     const label = document.getElementById('checklist-progress');
     const bar = document.getElementById('checklist-progress-bar');
     if (label) label.textContent = done + ' / ' + inputs.length + ' 已完成';
-    if (bar) bar.style.width = (inputs.length ? Math.round((done / inputs.length) * 100) : 0) + '%';
+    if (bar) bar.style.transform = 'scaleX(' + (inputs.length ? done / inputs.length : 0) + ')';
   }
   document.querySelectorAll('[data-check-input]').forEach((input) => {
     const id = input.dataset.checkInput;
